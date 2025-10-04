@@ -63,6 +63,7 @@ namespace KinematicCharacterController.Examples
 
         void Awake()
         {
+            DontDestroyOnLoad(this.gameObject);
             Transform = this.transform;
 
             _currentDistance = DefaultDistance;

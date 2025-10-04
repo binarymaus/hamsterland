@@ -5,7 +5,7 @@ using UnityEngine;
 public class WaterReflection : MonoBehaviour
 {
     // referenses
-    Camera mainCamera;
+    public Camera mainCamera;
     Camera reflectionCamera;
 
     [Tooltip("The plane where the camera will be reflected, the water plane or any object with the same position and rotation")]
@@ -24,9 +24,8 @@ public class WaterReflection : MonoBehaviour
 
     public void Awake()
     {
-        mainCamera = Camera.main;
-
         reflectionCamera = GetComponent<Camera>();
+        reflectionPlane = FindAnyObjectByType <Water>().transform;
 
         Validate();
     }

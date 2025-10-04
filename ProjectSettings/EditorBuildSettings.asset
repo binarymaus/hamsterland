@@ -6,8 +6,11 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/SampleScene.unity
-    guid: 99c9720ab356a0642a771bea13969a05
+    path: Assets/Scenes/Menu.unity
+    guid: 0d4afbea1fde94747b7d3899f7f392d2
+  - enabled: 1
+    path: Assets/Scenes/Game.unity
+    guid: e060c43152a799d4e83a2dcfb4ed5a41
   m_configObjects:
     com.unity.adaptiveperformance.google.android.provider_settings: {fileID: 11400000, guid: 058b4f79f40c3b14fb6ad8b78cebf795, type: 2}
     com.unity.adaptiveperformance.loader_settings: {fileID: 11400000, guid: cd1785172d1f94d40b8f32802b585586, type: 2}

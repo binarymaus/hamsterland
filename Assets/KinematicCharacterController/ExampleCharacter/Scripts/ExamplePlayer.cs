@@ -1,15 +1,12 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
-using KinematicCharacterController;
-using KinematicCharacterController.Examples;
+﻿using UnityEngine;
+using Mirror;
 
 namespace KinematicCharacterController.Examples
 {
-    public class ExamplePlayer : MonoBehaviour
+    public class ExamplePlayer : NetworkBehaviour
     {
         public ExampleCharacterController Character;
-        public ExampleCharacterCamera CharacterCamera;
+        private ExampleCharacterCamera CharacterCamera;
 
         private const string MouseXInput = "Mouse X";
         private const string MouseYInput = "Mouse Y";
@@ -19,18 +16,25 @@ namespace KinematicCharacterController.Examples
 
         private void Start()
         {
-            Cursor.lockState = CursorLockMode.Locked;
+            // Only initialize camera and cursor for local player
+            if (isLocalPlayer)
+            {
+                Cursor.lockState = CursorLockMode.Locked;
+                CharacterCamera = Camera.main.GetComponent<ExampleCharacterCamera>();
+                // Tell camera to follow transform
+                CharacterCamera.SetFollowTransform(Character.CameraFollowPoint);
 
-            // Tell camera to follow transform
-            CharacterCamera.SetFollowTransform(Character.CameraFollowPoint);
-
-            // Ignore the character's collider(s) for camera obstruction checks
-            CharacterCamera.IgnoredColliders.Clear();
-            CharacterCamera.IgnoredColliders.AddRange(Character.GetComponentsInChildren<Collider>());
+                // Ignore the character's collider(s) for camera obstruction checks
+                CharacterCamera.IgnoredColliders.Clear();
+                CharacterCamera.IgnoredColliders.AddRange(Character.GetComponentsInChildren<Collider>());
+            }
         }
 
         private void Update()
         {
+            // Only handle input for local player
+            if (!isLocalPlayer) return;
+
             if (Input.GetMouseButtonDown(0))
             {
                 Cursor.lockState = CursorLockMode.Locked;
@@ -41,6 +45,9 @@ namespace KinematicCharacterController.Examples
 
         private void LateUpdate()
         {
+            // Only handle camera for local player
+            if (!isLocalPlayer) return;
+
             // Handle rotating the camera along with physics movers
             if (CharacterCamera.RotateWithPhysicsMover && Character.Motor.AttachedRigidbody != null)
             {
