@@ -167,7 +167,7 @@ GameObject:
   - component: {fileID: 6177337246575538918}
   - component: {fileID: 219843634417521513}
   m_Layer: 0
-  m_Name: ExampleCharacter
+  m_Name: ExampleCharacter2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

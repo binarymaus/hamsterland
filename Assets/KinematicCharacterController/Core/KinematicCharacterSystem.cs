@@ -215,7 +215,8 @@ namespace KinematicCharacterController
 
                 motor.UpdatePhase2(deltaTime);
 
-                motor.Transform.SetPositionAndRotation(motor.TransientPosition, motor.TransientRotation);
+                //motor.Transform.SetPositionAndRotation(motor.TransientPosition, motor.TransientRotation);
+                motor.MoveWithRigidbody(motor.TransientPosition, motor.TransientRotation, deltaTime);
             }
 #pragma warning restore 0162
         }

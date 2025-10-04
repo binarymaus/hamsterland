@@ -7,7 +7,8 @@ namespace KinematicCharacterController.Examples
     {
         public ExampleCharacterController Character;
         private ExampleCharacterCamera CharacterCamera;
-
+        private Rigidbody rb;
+        private NetworkTransformHybrid networkTransform;
         private const string MouseXInput = "Mouse X";
         private const string MouseYInput = "Mouse Y";
         private const string MouseScrollInput = "Mouse ScrollWheel";
@@ -16,6 +17,8 @@ namespace KinematicCharacterController.Examples
 
         private void Start()
         {
+            rb = GetComponent<Rigidbody>();
+            networkTransform = GetComponent<NetworkTransformHybrid>();
             // Only initialize camera and cursor for local player
             if (isLocalPlayer)
             {

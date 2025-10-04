@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using Mirror;
 using UnityEngine;
 
 namespace KinematicCharacterController
@@ -153,7 +154,7 @@ namespace KinematicCharacterController
     /// Component that manages character collisions and movement solving
     /// </summary>
     [RequireComponent(typeof(CapsuleCollider))]
-    public class KinematicCharacterMotor : MonoBehaviour
+    public class KinematicCharacterMotor : NetworkBehaviour
     {
 #pragma warning disable 0414
         [Header("Components")]
@@ -527,7 +528,19 @@ namespace KinematicCharacterController
         public const float CorrelationForVerticalObstruction = 0.01f;
         public const float ExtraSteppingForwardDistance = 0.01f;
         public const float ExtraStepHeightPadding = 0.01f;
-#pragma warning restore 0414 
+
+        public Rigidbody rb;
+
+#pragma warning restore 0414
+
+        public override void OnStartClient()
+        {
+            base.OnStartClient();
+            if (!isLocalPlayer)
+            {
+                OnDisable();
+            }
+        }
 
         private void OnEnable()
         {
@@ -557,6 +570,21 @@ namespace KinematicCharacterController
             DestroyImmediate(this);
             DestroyImmediate(tmpCapsule);
         }
+
+        /// <summary>
+        /// Alternative: Use rigidbody movement for better network sync
+        /// </summary>
+        public void MoveWithRigidbody(Vector3 targetPosition, Quaternion targetRotation, float deltaTime)
+        {
+            if (isLocalPlayer && rb != null)
+            {
+                Vector3 velocity = (targetPosition - transform.position) / deltaTime;
+                rb.linearVelocity = velocity;
+                rb.rotation = targetRotation;
+                // NetworkTransform will automatically sync this movement
+            }
+        }
+
 
         /// <summary>
         /// Handle validating all required values
